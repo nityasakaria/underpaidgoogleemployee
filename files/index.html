@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🐾 Beagle Adventure 🐾</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- MAIN MENU -->
+  <div id="main-menu" class="screen active">
+    <div class="menu-bg">
+      <div class="sparkle-container" id="menu-sparkles"></div>
+    </div>
+    <div class="menu-content">
+      <div class="title-area">
+        <div class="title-paw">🐾</div>
+        <h1 class="game-title">Beagle<br>Adventure</h1>
+        <p class="game-subtitle">A birthday journey for someone special ✨</p>
+      </div>
+      <div class="beagle-preview" id="menu-beagle"></div>
+      <div class="menu-buttons">
+        <button class="btn btn-primary" id="btn-start">🐾 Start Adventure</button>
+        <button class="btn btn-secondary" id="btn-continue" style="display:none">▶️ Continue</button>
+        <button class="btn btn-secondary" id="btn-reset">🔄 Reset Progress</button>
+        <button class="btn btn-tertiary" id="btn-credits">💝 Credits</button>
+      </div>
+      <p class="hint-text">✨ Try typing BEAGLE or HAPPYBIRTHDAY for secrets!</p>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT -->
+  <div id="level-select" class="screen">
+    <div class="level-select-content">
+      <h2 class="section-title">Choose Your Adventure</h2>
+      <div class="level-cards" id="level-cards"></div>
+      <button class="btn btn-secondary" id="btn-back-menu">← Back</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div class="hud">
+      <div class="hud-left">
+        <span id="hud-level">Level 1</span>
+        <span id="hud-task"></span>
+      </div>
+      <div class="hud-right">
+        <span id="hud-collect">0/0</span>
+        <button class="btn-hud" id="btn-pause">⏸</button>
+      </div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <div id="mobile-controls">
+      <div class="dpad">
+        <button class="dpad-btn up" data-dir="up">▲</button>
+        <button class="dpad-btn left" data-dir="left">◄</button>
+        <button class="dpad-btn down" data-dir="down">▼</button>
+        <button class="dpad-btn right" data-dir="right">►</button>
+      </div>
+      <button class="action-btn" id="btn-dance">💃</button>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE OVERLAY -->
+  <div id="level-complete" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="complete-stars">⭐⭐⭐</div>
+      <h2 id="complete-title">Level Complete!</h2>
+      <div id="complete-message" class="birthday-message"></div>
+      <div id="reward-area" class="reward-area hidden">
+        <div id="reward-icon" class="reward-icon"></div>
+        <p id="reward-text" class="reward-text"></p>
+      </div>
+      <div class="overlay-buttons">
+        <button class="btn btn-primary" id="btn-next-level">Next Level ➡️</button>
+        <button class="btn btn-secondary" id="btn-level-menu">🗺️ Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE MENU -->
+  <div id="pause-menu" class="overlay hidden">
+    <div class="overlay-card">
+      <h2>⏸ Paused</h2>
+      <div class="overlay-buttons">
+        <button class="btn btn-primary" id="btn-resume">▶️ Resume</button>
+        <button class="btn btn-secondary" id="btn-quit-level">🏠 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOSS WARNING -->
+  <div id="boss-warning" class="overlay hidden">
+    <div class="boss-warning-content">
+      <div class="warning-text">⚠️ BOSS INCOMING! ⚠️</div>
+      <div id="boss-name" class="boss-name"></div>
+    </div>
+  </div>
+
+  <!-- CREDITS -->
+  <div id="credits-screen" class="screen">
+    <div class="credits-content">
+      <h2 class="section-title">Credits</h2>
+      <div class="credits-list">
+        <div class="credit-row"><span>Lead Beagle</span><span>Beagle</span></div>
+        <div class="credit-row"><span>Art Director</span><span>Beagle</span></div>
+        <div class="credit-row"><span>Music Director</span><span>Beagle</span></div>
+        <div class="credit-row"><span>Quality Assurance</span><span>Beagle</span></div>
+        <div class="credit-row special"><span>Made with 💝 for</span><span>You!</span></div>
+      </div>
+      <button class="btn btn-secondary" id="btn-credits-back">← Back</button>
+    </div>
+  </div>
+
+  <!-- FINAL CUTSCENE -->
+  <div id="final-cutscene" class="screen">
+    <canvas id="cutsceneCanvas"></canvas>
+    <div id="cutscene-text" class="cutscene-text"></div>
+    <button class="btn btn-primary" id="btn-replay" style="display:none">🔄 Play Again</button>
+  </div>
+
+  <!-- ACHIEVEMENT POPUP -->
+  <div id="achievement" class="achievement-popup hidden">
+    <span id="achievement-icon">🏆</span>
+    <div>
+      <div class="achievement-title">Achievement!</div>
+      <div id="achievement-text">Unlocked!</div>
+    </div>
+  </div>
+
+  <!-- CANDLE MESSAGE POPUP -->
+  <div id="candle-popup" class="overlay hidden">
+    <div class="candle-card">
+      <div class="candle-flame">🕯️</div>
+      <p id="candle-message" class="candle-text"></p>
+      <button class="btn btn-primary" id="btn-candle-ok">Continue ✨</button>
+    </div>
+  </div>
+
+  <!-- SECRET: GOLDEN BEAGLE -->
+  <div id="secret-golden" class="overlay hidden">
+    <div class="secret-card golden">
+      <div class="secret-icon">✨🐶✨</div>
+      <h3>GOLDEN BEAGLE UNLOCKED!</h3>
+      <p>A rare and majestic skin for our adventurer!</p>
+      <button class="btn btn-primary" id="btn-golden-ok">Woof! 🐾</button>
+    </div>
+  </div>
+
+  <!-- SECRET: MOON MESSAGE -->
+  <div id="secret-moon" class="overlay hidden">
+    <div class="secret-card moon">
+      <div class="secret-icon">🌙</div>
+      <p>"Somewhere out there is a beagle that thinks you're awesome."</p>
+      <button class="btn btn-primary" id="btn-moon-ok">💕</button>
+    </div>
+  </div>
+
+  <!-- SECRET: DEV ROOM -->
+  <div id="secret-devroom" class="overlay hidden">
+    <div class="secret-card devroom">
+      <h3>🎮 DEVELOPER ROOM 🎮</h3>
+      <div class="dev-credits">
+        <div class="dev-row"><span>Lead Beagle</span><span>············</span><span>Beagle</span></div>
+        <div class="dev-row"><span>Art Director</span><span>···········</span><span>Beagle</span></div>
+        <div class="dev-row"><span>Music Director</span><span>·········</span><span>Beagle</span></div>
+        <div class="dev-row"><span>Quality Assurance</span><span>······</span><span>Beagle</span></div>
+      </div>
+      <button class="btn btn-primary" id="btn-devroom-ok">🐾 Woof!</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
